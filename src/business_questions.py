@@ -224,8 +224,8 @@ def create_business_questions_report():
     report_path = OUTPUT_DIR / "business_questions_report.md"
     with open(report_path, "w") as file:
         file.write("# Meridian trades summary\n\n")
-        file.write("This note summarizes the trades currently stored in the database.\n\n")
-        file.write("## Snapshot\n\n")
+        file.write("This summary answers five business questions about the trades supplied in the file Meridian_trades_small.csv.\n\n")
+        file.write("## Snapshot of the data\n\n")
         file.write("| Question | Result |\n")
         file.write("| --- | ---: |\n")
         file.write(f"| Rows in the trades table | {rows:,} |\n")
