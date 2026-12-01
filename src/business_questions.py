@@ -134,7 +134,7 @@ def create_business_question_charts():
     )
     axis.bar_label(bars, fmt="%d", padding=4)
     axis.set_ylim(0, max(trade_counts) * 1.15)
-    axis.set_title("Trades by instrument type")
+    axis.set_title("How are trades split by instrument type?")
     axis.set_xlabel("Instrument type")
     axis.set_ylabel("Number of trades")
     axis.yaxis.grid(True, linestyle="-", linewidth=0.6, color="#d0d0d0")
@@ -151,7 +151,7 @@ def create_business_question_charts():
         WHERE instrument_type = 'Equity'
     """)
     equity_amounts = [row[0] for row in cursor.fetchall()]
-    plot_trade_size_distribution(equity_amounts, "Equity trade size", "equity_trade_amounts.png")
+    plot_trade_size_distribution(equity_amounts, "How large are the equity trades?", "equity_trade_amounts.png")
 
 # ----- All trade sizes: same histogram, every trade -----
     cursor.execute("""
@@ -159,7 +159,7 @@ def create_business_question_charts():
         FROM trades
     """)
     all_amounts = [row[0] for row in cursor.fetchall()]
-    plot_trade_size_distribution(all_amounts, "Trade size distribution", "trade_size_distribution.png")
+    plot_trade_size_distribution(all_amounts, "How are all trade sizes distributed?", "trade_size_distribution.png")
 
 # ----- Trade status: Bar chart -----
     cursor.execute("""
@@ -180,7 +180,7 @@ def create_business_question_charts():
     )
     axis.bar_label(status_bars, fmt="%d", padding=4)
     axis.set_ylim(0, max(status_values) * 1.15)
-    axis.set_title("Trades by status")
+    axis.set_title("How are trades split by status?")
     axis.set_xlabel("Trade status")
     axis.set_ylabel("Number of trades")
     axis.yaxis.grid(True, linestyle="-", linewidth=0.6, color="#d0d0d0")
@@ -207,7 +207,7 @@ def create_business_question_charts():
         autopct="%1.1f%%",
         colors=["#796691", "#669191", "#691023", "#deab68"],
     )
-    axis.set_title("Trades by trading venue")
+    axis.set_title("How are trades split by trading venue?")
     figure.tight_layout()
     figure.savefig(OUTPUT_DIR / "trading_venues.png")
     plt.close(figure)
@@ -234,21 +234,21 @@ def create_business_questions_report():
         file.write(f"| Equity trades | {equity_entries:,} |\n")
         file.write(f"| Equity trades over $100,000 | {large_equity_trades:,} |\n\n")
         file.write("Some trade IDs are reused, so the number of distinct IDs is lower than the number of rows.\n\n")
-        file.write("## Trades by instrument type\n\n")
+        file.write("## How are trades split by instrument type?\n\n")
         file.write("Equity is the largest group. ETFs and bonds make up the rest of the book.\n\n")
-        file.write("![Trades by instrument type](instrument_id_counts.png)\n\n")
-        file.write("## Equity trade size\n\n")
+        file.write("![How are trades split by instrument type?](instrument_id_counts.png)\n\n")
+        file.write("## How large are the equity trades?\n\n")
         file.write("Each bar is the number of equity trades in that dollar range (`quantity` × `price`). Amounts are labeled in millions of dollars. The dashed line in the legend marks $100,000, which sits close to zero because most equity trades are much larger. Bars left of zero are trades with a negative price.\n\n")
-        file.write("![Equity trade amounts](equity_trade_amounts.png)\n\n")
-        file.write("## Trade size distribution\n\n")
+        file.write("![How large are the equity trades?](equity_trade_amounts.png)\n\n")
+        file.write("## How are all trade sizes distributed?\n\n")
         file.write("Same chart as equity trade size, using every trade. Each bar is the number of trades in that dollar range (`quantity` × `price`).\n\n")
-        file.write("![Trade size distribution](trade_size_distribution.png)\n\n")
-        file.write("## Trade status\n\n")
+        file.write("![How are all trade sizes distributed?](trade_size_distribution.png)\n\n")
+        file.write("## How are trades split by status?\n\n")
         file.write("Statuses are close to even across executed, settled, pending, cancelled, and rejected trades.\n\n")
-        file.write("![Trades by status](trade_status.png)\n\n")
-        file.write("## Trading venue\n\n")
+        file.write("![How are trades split by status?](trade_status.png)\n\n")
+        file.write("## How are trades split by trading venue?\n\n")
         file.write("Venue comes from the reference_data table, joined on instrument_id. Trades with a blank instrument ID are not included.\n\n")
-        file.write("![Trades by trading venue](trading_venues.png)\n")
+        file.write("![How are trades split by trading venue?](trading_venues.png)\n")
     print(f"Report saved to {report_path}")
 
 if __name__ == "__main__":
