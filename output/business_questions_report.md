@@ -1,8 +1,8 @@
 # Meridian trades summary
 
-This note summarizes the trades currently stored in the database.
+This summary answers five business questions about the trades supplied in the file Meridian_trades_small.csv.
 
-## Snapshot
+## Snapshot of the data
 
 | Question | Result |
 | --- | ---: |
