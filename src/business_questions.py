@@ -20,7 +20,17 @@ def count_rows():
     ''')
     return cursor.fetchone()[0] # return the count of data points
 
+def count_reference_rows():
+    ''' Count of rows in the reference_data table. '''
+    conn = sqlite3.connect('meridian_trades.db')
+    cursor = conn.cursor()
+    cursor.execute('''
+        SELECT COUNT(*) FROM reference_data
+    ''')
+    return cursor.fetchone()[0]
+
 def count_duplicate_trade_ids():
+    ''' Count of duplicate trade ids in the trades table. '''
     conn = sqlite3.connect('meridian_trades.db')
     cursor = conn.cursor()
     cursor.execute('''
@@ -29,6 +39,7 @@ def count_duplicate_trade_ids():
     return cursor.fetchone()[0] # return the count of duplicate trade ids
 
 def count_equity_entries():
+    ''' Count of equity entries in the trades table. '''
     conn = sqlite3.connect('meridian_trades.db')
     cursor = conn.cursor()
     cursor.execute('''
@@ -38,6 +49,7 @@ def count_equity_entries():
     return cursor.fetchone()[0] # return the count of equity entries
 
 def count_equity_traded_greater_than_100000():
+    ''' Count of equity trades greater than $100,000 in the trades table. '''
     conn = sqlite3.connect('meridian_trades.db')
     cursor = conn.cursor()
     cursor.execute('''
@@ -48,10 +60,10 @@ def count_equity_traded_greater_than_100000():
     return cursor.fetchone()[0] # return the count of equity traded greater than $100,000
 
 def _dollars_in_millions(value, _position):
-    ''' Axis labels such as $5M, instead of scientific notation like 1e7. '''
-    millions = value / 1_000_000
+    ''' Helper function: Convert dollars to millions instead of scientific notation '''
+    millions = value / 1_000_000 # convert dollars to millions
     if abs(millions) < 0.05:
-        return "$0"
+        return "$0" # if the value is less than $50,000, return $0
     return f"${millions:.0f}M"
 
 def plot_trade_size_distribution(amounts, title, filename):
@@ -205,6 +217,7 @@ def create_business_questions_report():
     ''' Uses generated charts and writes to a markdown file in the output directory.'''
     create_business_question_charts()
     rows = count_rows()
+    reference_rows = count_reference_rows()
     distinct_trade_ids = count_duplicate_trade_ids()
     equity_entries = count_equity_entries()
     large_equity_trades = count_equity_traded_greater_than_100000()
@@ -216,6 +229,7 @@ def create_business_questions_report():
         file.write("| Question | Result |\n")
         file.write("| --- | ---: |\n")
         file.write(f"| Rows in the trades table | {rows:,} |\n")
+        file.write(f"| Rows in the reference_data table | {reference_rows:,} |\n")
         file.write(f"| Distinct trade IDs | {distinct_trade_ids:,} |\n")
         file.write(f"| Equity trades | {equity_entries:,} |\n")
         file.write(f"| Equity trades over $100,000 | {large_equity_trades:,} |\n\n")

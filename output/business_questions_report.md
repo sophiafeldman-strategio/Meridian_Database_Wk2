@@ -1,0 +1,45 @@
+# Meridian trades summary
+
+This note summarizes the trades currently stored in the database.
+
+## Snapshot
+
+| Question | Result |
+| --- | ---: |
+| Rows in the trades table | 1,000 |
+| Rows in the reference_data table | 30 |
+| Distinct trade IDs | 952 |
+| Equity trades | 456 |
+| Equity trades over $100,000 | 440 |
+
+Some trade IDs are reused, so the number of distinct IDs is lower than the number of rows.
+
+## Trades by instrument type
+
+Equity is the largest group. ETFs and bonds make up the rest of the book.
+
+![Trades by instrument type](instrument_id_counts.png)
+
+## Equity trade size
+
+Each bar is the number of equity trades in that dollar range (`quantity` × `price`). Amounts are labeled in millions of dollars. The dashed line in the legend marks $100,000, which sits close to zero because most equity trades are much larger. Bars left of zero are trades with a negative price.
+
+![Equity trade amounts](equity_trade_amounts.png)
+
+## Trade size distribution
+
+Same chart as equity trade size, using every trade. Each bar is the number of trades in that dollar range (`quantity` × `price`).
+
+![Trade size distribution](trade_size_distribution.png)
+
+## Trade status
+
+Statuses are close to even across executed, settled, pending, cancelled, and rejected trades.
+
+![Trades by status](trade_status.png)
+
+## Trading venue
+
+Venue comes from the reference_data table, joined on instrument_id. Trades with a blank instrument ID are not included.
+
+![Trades by trading venue](trading_venues.png)
