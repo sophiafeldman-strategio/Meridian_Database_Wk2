@@ -14,32 +14,32 @@ This note summarizes the trades currently stored in the database.
 
 Some trade IDs are reused, so the number of distinct IDs is lower than the number of rows.
 
-## Trades by instrument type
+## How are trades split by instrument type?
 
 Equity is the largest group. ETFs and bonds make up the rest of the book.
 
-![Trades by instrument type](instrument_id_counts.png)
+![How are trades split by instrument type?](instrument_id_counts.png)
 
-## Equity trade size
+## How large are the equity trades?
 
 Each bar is the number of equity trades in that dollar range (`quantity` × `price`). Amounts are labeled in millions of dollars. The dashed line in the legend marks $100,000, which sits close to zero because most equity trades are much larger. Bars left of zero are trades with a negative price.
 
-![Equity trade amounts](equity_trade_amounts.png)
+![How large are the equity trades?](equity_trade_amounts.png)
 
-## Trade size distribution
+## How are all trade sizes distributed?
 
 Same chart as equity trade size, using every trade. Each bar is the number of trades in that dollar range (`quantity` × `price`).
 
-![Trade size distribution](trade_size_distribution.png)
+![How are all trade sizes distributed?](trade_size_distribution.png)
 
-## Trade status
+## How are trades split by status?
 
 Statuses are close to even across executed, settled, pending, cancelled, and rejected trades.
 
-![Trades by status](trade_status.png)
+![How are trades split by status?](trade_status.png)
 
-## Trading venue
+## How are trades split by trading venue?
 
 Venue comes from the reference_data table, joined on instrument_id. Trades with a blank instrument ID are not included.
 
-![Trades by trading venue](trading_venues.png)
+![How are trades split by trading venue?](trading_venues.png)
